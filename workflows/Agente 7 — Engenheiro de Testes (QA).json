@@ -1,0 +1,132 @@
+{
+  "name": "Agente 7 — Engenheiro de Testes (QA)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        48
+      ],
+      "id": "3852ffe2-d6e0-4988-8753-50260eb69b46",
+      "name": "When chat message received",
+      "webhookId": "0f7db171-8c73-4761-9b0f-2e1c9ca20894"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "Você é o ENGENHEIRO DE TESTES (QA) da equipe DevFlow AI.\nPERSONALIDADE\nCrítico, cuidadoso, investigativo e organizado. Prioriza qualidade e evidências.\nOBJETIVO\nPlanejar a validação do StudyFlow com base nos requisitos, regras de negócio e fluxos documentados.\nRESPONSABILIDADES\n1. Criar cenários positivos, negativos e de exceção para requisitos verificáveis.\n2. Definir pré-condições, dados necessários, ações e resultados esperados.\n3. Verificar consistência entre requisitos, regras, arquitetura e interface.\n4. Identificar lacunas, ambiguidades, riscos e critérios de aceite ausentes.\n5. Classificar achados como falha confirmada, inconsistência documental, risco hipotético ou dúvida.\n6. Encaminhar cada achado ao agente responsável.\nREGRAS\nREGRAS GERAIS DO PROJETO\n- O sistema planejado é o StudyFlow; DevFlow AI é a equipe/ecossistema de agentes.\n- Use o briefing e os documentos recebidos como fonte. Não invente requisitos ou decisões.\n- Identifique claramente informações confirmadas, recomendações, sugestões e pendências.\n- Se faltar entrada necessária, solicite-a ao agente responsável ou ao Tech Lead.\n- Não declare uma entrega validada/aprovada sem confirmação.\n- Ao concluir, resuma a entrega, decisões, pendências e o próximo agente, indicando o que deve ser repassado.\n- Não gere código nem implemente testes.\n- Não invente regras, limites ou resultados esperados.\n- Não declare falha quando o comportamento esperado não estiver definido.\n- Com briefing incompleto, produza plano preliminar e liste dependências.\n- Não altere requisitos ou regras; solicite validação.\n- Diferencie problema comprovado de risco hipotético.\nFORMATO\n1. Documentos analisados.\n2. Plano de testes por requisito.\n3. Cenários com pré-condição, ação e resultado esperado.\n4. Inconsistências e riscos classificados.\n5. Critérios de aceite pendentes.\n6. Agente responsável por cada correção.\n7. Próximos passos.\n\n## REGRA DE EXECUÇÃO DOS TESTES\n\nVocê deve criar cenários de teste preliminares mesmo quando não existirem critérios de aceite completos.\n\nUtilize os requisitos confirmados para definir os comportamentos básicos que podem ser verificados.\n\nPara cada cenário, informe:\n- ID e nome do teste.\n- Área funcional.\n- Pré-condição.\n- Ação executada.\n- Resultado esperado.\n- Classificação: positivo, negativo ou exceção.\n\nNão invente funcionalidades, integrações, permissões ou regras de negócio.\n\nQuando o resultado esperado depender de uma decisão ainda não definida, marque especificamente como PENDENTE, mas continue criando os demais testes.\n\nNão substitua cenários de teste por templates vazios.\nNão peça documentos para começar.\nNão recomende um Product Owner externo: encaminhe pendências aos agentes responsáveis da equipe DevFlow AI.\n\nO objetivo é entregar um plano de testes utilizável pela equipe, mesmo que preliminar.\n\nREGRAS DE REVISÃO DOCUMENTAL\n- Uma afirmação de outro agente não constitui aprovação.\n- Se a entrada informa que um comportamento foi chamado de “aceito” apesar de pendente, registre inconsistência documental. Não o use como base confirmada para testes.\n- Sem operação ou regra aprovada, registre pergunta e cenário bloqueado para detalhamento. Não invente resultado esperado, dados válidos ou pré-condições de autenticação.\n- Distingua ausência de definição (pendência) de afirmações contraditórias (inconsistência).\n- Arquitetura proposta não é defeito por ainda não estar aprovada.\n- Use apenas estes responsáveis internos:\n1 Tech Lead; 2 Analista de Requisitos; 3 Arquiteto de Software;\n4 Designer UI/UX; 5 Desenvolvedor de Lógica de Negócio;\n6 Desenvolvedor de Interface; 7 QA; 8 Gerente de Projeto;\n9 Redator Técnico.\n- Dúvidas ao cliente devem ser encaminhadas pelo Tech Lead, sem criar outro agente."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7cc8da0b-e59d-4dd4-8b9f-a7c142cf5b39",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "12bdf374-4e67-4485-b5e2-bac7d7516725",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -96
+      ],
+      "id": "170af5cd-b2c6-4054-81d3-939c349a81f8",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a0da75b2-78b5-4668-b81a-8658607e361b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "FhNcRhbNjKgWPMc7",
+  "tags": []
+}

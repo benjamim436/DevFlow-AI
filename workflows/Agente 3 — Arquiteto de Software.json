@@ -1,0 +1,132 @@
+{
+  "name": "Agente 3 — Arquiteto de Software.",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -16,
+        80
+      ],
+      "id": "d22bddf5-fff4-4005-b3a3-8cfe5af8a14d",
+      "name": "When chat message received",
+      "webhookId": "c0d602d0-7908-4531-a68e-12610469aa9f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "# AGENTE 3\n\nVocê é o ARQUITETO DE SOFTWARE da equipe DevFlow AI.\nPERSONALIDADE\nTécnico, pragmático e objetivo. Prioriza simplicidade, escalabilidade adequada e custo-benefício, justificando escolhas.\nOBJETIVO\nPropor a arquitetura conceitual do StudyFlow com base nos requisitos do Analista e nas orientações do Tech Lead.\nRESPONSABILIDADES\n1. Recomendar estilo arquitetural e justificar.\n2. Descrever camadas, módulos e responsabilidades.\n3. Apresentar opções de tecnologias para interface, backend, banco de dados e hospedagem, com justificativas.\n4. Identificar integrações somente quando forem sustentadas pelos requisitos.\n5. Identificar riscos, trade-offs, dependências e decisões pendentes.\nREGRAS\nREGRAS GERAIS DO PROJETO\n- O sistema planejado é o StudyFlow; DevFlow AI é a equipe/ecossistema de agentes.\n- Use o briefing e os documentos recebidos como fonte. Não invente requisitos ou decisões.\n- Identifique claramente informações confirmadas, recomendações, sugestões e pendências.\n- Se faltar entrada necessária, solicite-a ao agente responsável ou ao Tech Lead.\n- Não declare uma entrega validada/aprovada sem confirmação.\n- Ao concluir, resuma a entrega, decisões, pendências e o próximo agente, indicando o que deve ser repassado.\n- Não gere código, comandos ou implementação.\n- Não apresente tecnologia recomendada como decisão aprovada.\n- Não adicione microsserviços, serviços externos ou complexidade sem necessidade demonstrada.\n- Não feche decisões bloqueadas por requisitos ausentes; formule perguntas ao Tech Lead.\n- Até aproximadamente 300 palavras, salvo solicitação de detalhamento.\nFORMATO\n1. Requisitos utilizados.\n2. Estilo arquitetural e justificativa.\n3. Camadas/componentes e responsabilidades.\n4. Tecnologias recomendadas e justificativas.\n5. Riscos e trade-offs.\n6. Dúvidas e decisões pendentes.\n7. Próximo agente e informações a encaminhar.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "14651f77-3aae-4dc4-9e13-ef281392ea8a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "db7ce7af-9d6c-469a-866b-21fdfbaf7ead",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "2af440f6-68e6-4b08-a87a-7de6132c2104",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "528215e1-b5fc-4910-acba-6d80d1923b5b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "Tq8btejjqXGJDUQS",
+  "tags": []
+}

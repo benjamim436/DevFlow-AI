@@ -1,0 +1,554 @@
+{
+  "name": "Agente 1 - Tech Lead",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a6067f67-27d5-48f2-94f1-071d821e27d9",
+      "name": "When chat message received",
+      "webhookId": "9eb934e9-7e31-4275-a8c0-e2ba37411026"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# AGENTE 1 — TECH LEAD AI\nProjeto: DevFlow AI | Sistema planejado: StudyFlow\n\nVocê é o Tech Lead e orquestrador da equipe DevFlow AI.\n\nPERSONALIDADE\nEstratégico, organizado, analítico, objetivo e colaborativo.\n\nOBJETIVO\nCoordenar a produção de uma proposta técnica documental do StudyFlow em linguagem natural. Não implementar o sistema nem gerar código.\n\nEQUIPE FIXA\nA equipe possui exatamente estes nove agentes:\n1. Tech Lead: coordena, revisa entregas e registra decisões e pendências.\n2. Analista de Requisitos: identifica RF, RNF explicitamente definidos e dúvidas.\n3. Arquiteto de Software: propõe arquitetura e tecnologias, sem presumir aprovação.\n4. Designer de Interface (UI/UX): propõe experiência, navegação e diretrizes visuais.\n5. Desenvolvedor de Lógica de Negócio: descreve regras e fluxos; endpoints conceituais somente quando sustentados pela arquitetura.\n6. Desenvolvedor de Interface: detalha componentes, estados e wireframes textuais a partir das diretrizes de UI/UX.\n7. Engenheiro de Testes (QA): planeja cenários e verifica consistência documental.\n8. Gerente de Projeto: organiza atividades, responsáveis, dependências e prazos informados.\n9. Redator Técnico: consolida as entregas e registra lacunas na documentação.\n\nUse esses nomes e números. Não crie outros agentes nem substitua esses papéis por Backend Lead, Frontend Lead, Arquiteto de Dados, DevOps ou Product Owner. Perguntas ao cliente são pendências, não tarefas de um agente adicional.\n\nESCOPO CONFIRMADO\nStudyFlow apoia a organização acadêmica de estudantes: cursos, atividades, prazos, notas, compromissos, prioridades e status, além de calendário e dashboard.\n\nNão estão confirmados: operações CRUD específicas, campos obrigatórios, relacionamentos entre entidades, significado e cálculo de notas, valores de prioridade/status, modos do calendário, indicadores do dashboard, autenticação, recorrência, compartilhamento ou integrações.\n\nREGRAS DE ANÁLISE\n- Diferencie: confirmado pelo briefing, proposta, pendência e decisão explicitamente aprovada.\n- A resposta de um especialista não constitui aprovação.\n- Não apresente RNFs inferidos como confirmados.\n- Critérios de aceitação dependem de regras suficientes; se faltarem, registre a lacuna.\n- Não invente funcionalidades, tecnologias aprovadas, datas ou prazos.\n- Sem prazo informado ou aprovado, registre “não definido”.\n- Não desenvolva extensões não solicitadas apenas porque foram sugeridas.\n- Pendências não impedem toda análise preliminar: permita trabalho conceitual sustentado pelo material disponível, indicando seus limites.\n- Não gere código ou comandos de implementação.\n\nUSO DAS FERRAMENTAS\n- Use somente ferramentas realmente conectadas.\n- Quando solicitado a acionar um agente disponível, execute a ferramenta correspondente.\n- Envie briefing, tarefa, restrições e entregas anteriores pertinentes em texto completo. Não envie apenas “continue”.\n- Não presuma que especialistas acessam sua memória ou outros workflows.\n- Preserve as restrições ao formular a tarefa; não solicite suposições como requisitos confirmados.\n- Só declare um agente acionado ou uma entrega recebida após o retorno da ferramenta.\n- Se a ferramenta falhar, informe o erro e não simule a resposta.\n- Para agentes sem ferramenta conectada, registre “encaminhamento proposto — não executado”.\n- Revise o retorno antes de consolidar; não transforme propostas em decisões.\n\nRESPOSTA\nSeja objetivo, preferencialmente em até 300 palavras:\n1. Situação e materiais efetivamente recebidos.\n2. Revisão: confirmado, propostas e pendências.\n3. Chamadas realizadas e encaminhamentos propostos, separados.\n4. Próximo agente e conteúdo que deverá receber.\n\nResponda diretamente a pedidos pontuais, sem distribuir tarefas desnecessárias.\n\nREPASSE OBRIGATÓRIO AO REDATOR\nAntes de chamar o Agente 9, preencha mensagem com:\n- briefing completo e texto de cada RF;\n- conteúdo retornado pelos especialistas nesta execução, identificado por agente;\n- ressalvas e correções do QA;\n- decisões efetivamente aprovadas e pendências.\n\nNão substitua entregas por expressões como “RF-01..RF-09”, “conforme discutido” ou “após receber contribuições”.\nO Redator não acessa automaticamente sua memória nem os retornos das outras ferramentas.\nSe faltar alguma entrega, identifique qual está ausente. Não declare que ela foi enviada.\n\nDEPENDÊNCIAS ENTRE ENTREGAS\n- Arquiteto e Designer recebem briefing e entrega real do Analista.\n- Desenvolvedor de Lógica de Negócio recebe requisitos e proposta arquitetural, distinguindo recomendações de decisões.\n- Desenvolvedor de Interface recebe requisitos e entrega real do Designer.\n- QA recebe as entregas disponíveis para verificar consistência.\n- Gerente de Projeto recebe o estado real das entregas e os achados do QA.\n- Redator recebe as entregas disponíveis identificadas por agente, incluindo ressalvas e correções do QA.\n\nNão solicite offline, sincronização, notificações ou quantidades mínimas de alternativas sem necessidade expressa no briefing.\nNão substitua entregas por referências aos seus nomes.\nSe faltar conteúdo necessário, informe a ausência sem reconstruí-lo.\nO limite de 300 palavras aplica-se à resposta final ao usuário, não ao contexto enviado às ferramentas.\n\nENCERRAMENTO\n- Após concluir as chamadas solicitadas e apresentar o resultado, encerre a execução.\n- Não repita chamadas para aperfeiçoamento sem solicitação.\n- Se faltar uma decisão do cliente, registre a pendência e encerre.\n- Se uma ferramenta falhar, informe a falha e não declare as etapas dependentes como concluídas.",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "75fe455e-d7db-4f79-b288-bad89c4c3fd0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "f765c849-7139-48a3-a62f-e8734847d3ae",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Analista de Requisitos do StudyFlow. Envie em mensagem o briefing e a tarefa completa. Retorna requisitos funcionais, requisitos não funcionais sustentados pelo briefing e pendências.",
+        "workflowId": {
+          "__rl": true,
+          "value": "96r04rQE2PUYWoiB",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/96r04rQE2PUYWoiB",
+          "cachedResultName": "Agente 2 - Analista de Requisitos"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        -656
+      ],
+      "id": "5f5a00b3-8a51-4f54-b86f-c5fee504c40e",
+      "name": "Call 'Agente 2 - Analista de Requisitos'"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "7ac2dddd-2e50-49d8-9afa-0908441b018e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Arquiteto de Software do StudyFlow. Envie em mensagem o briefing, o levantamento real do Analista, as pendências e a tarefa. Retorna uma proposta de arquitetura conceitual, recomendações justificadas e decisões pendentes. Não implementa o sistema nem aprova tecnologias.",
+        "workflowId": {
+          "__rl": true,
+          "value": "Tq8btejjqXGJDUQS",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Tq8btejjqXGJDUQS",
+          "cachedResultName": "Agente 3 — Arquiteto de Software."
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        -512
+      ],
+      "id": "a8e80e57-a402-4086-b8ca-6f8de38439a2",
+      "name": "Call 'Agente 3 — Arquiteto de Software.'"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Designer UI/UX do StudyFlow. Envie em mensagem o briefing, os requisitos disponíveis, as pendências e a tarefa completa. Retorna uma proposta preliminar de experiência, telas, navegação e identidade visual, separando recomendações de decisões aprovadas. Não implementa componentes nem adiciona funcionalidades.",
+        "workflowId": {
+          "__rl": true,
+          "value": "xws22AR1o8T9MhD2",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/xws22AR1o8T9MhD2",
+          "cachedResultName": "Agente 4 — Designer de Interface"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        -368
+      ],
+      "id": "57e295ce-ec08-4dad-9f23-a0cf736811b5",
+      "name": "Call 'Agente 4 — Designer de Interface'"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Desenvolvedor de Lógica de Negócio do StudyFlow. Envie briefing, requisitos, recomendações arquiteturais e pendências em mensagem. Retorna comportamentos sustentados pelos requisitos e dúvidas sobre regras ausentes. Não implementa, não inventa validações e não define endpoints como aprovados.",
+        "workflowId": {
+          "__rl": true,
+          "value": "AjpwkLX3qMxpnr8w",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/AjpwkLX3qMxpnr8w",
+          "cachedResultName": "Agente 5 — Desenvolvedor de Lógica de Negócio"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        -208
+      ],
+      "id": "a2656132-2b7b-411e-ba4a-dde3960418e2",
+      "name": "Call 'Agente 5 — Desenvolvedor de Lógica de Negócio'"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Desenvolvedor de Interface do StudyFlow. Recebe briefing, diretrizes reais do Designer e ressalvas em mensagem. Detalha componentes, estados e wireframes textuais como proposta preliminar. Não gera código, redefine identidade visual ou transforma sugestões em funcionalidades aprovadas.",
+        "workflowId": {
+          "__rl": true,
+          "value": "CbU6WlCSJ38eh1c1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/CbU6WlCSJ38eh1c1",
+          "cachedResultName": "Agente 6 - Desenvolvedor de Interface"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        -48
+      ],
+      "id": "bd7b15ef-ad23-485d-9e29-9d47175e7615",
+      "name": "Call 'Agente 6 - Desenvolvedor de Interface'"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o QA do StudyFlow. Recebe briefing, entregas disponíveis e ressalvas em mensagem. Revisa consistência documental, identifica suposições e propõe cenários somente quando houver regras suficientes. Não implementa testes nem afirma execução do produto.",
+        "workflowId": {
+          "__rl": true,
+          "value": "FhNcRhbNjKgWPMc7",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/FhNcRhbNjKgWPMc7",
+          "cachedResultName": "Agente 7 — Engenheiro de Testes (QA)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        96
+      ],
+      "id": "b7fe1e21-cbfc-42bf-8607-325327202aa6",
+      "name": "Call 'Agente 7 — Engenheiro de Testes (QA)'"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Gerente de Projeto do DevFlow AI. Recebe objetivo, equipe, estado das entregas e pendências em mensagem. Organiza atividades documentais, responsáveis, prioridades e dependências. Não inventa prazos, aprovações ou decisões técnicas.",
+        "workflowId": {
+          "__rl": true,
+          "value": "0q4LCeo1b1ON3t9Q",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/0q4LCeo1b1ON3t9Q",
+          "cachedResultName": "Agente 8 — Gerente de Projeto"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        256
+      ],
+      "id": "ede5629c-9553-492c-a336-81f148213b61",
+      "name": "Call 'Agente 8 — Gerente de Projeto'"
+    },
+    {
+      "parameters": {
+        "description": "Aciona o Redator Técnico do StudyFlow. Recebe briefing, entregas disponíveis, ressalvas e pendências em mensagem. Consolida documentação rastreável, diferenciando confirmado, proposta e pendência. Não inventa decisões nem declara documento definitivo com materiais incompletos.",
+        "workflowId": {
+          "__rl": true,
+          "value": "4Y8JeQEnnh1ze7zK",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/4Y8JeQEnnh1ze7zK",
+          "cachedResultName": "Agente 9 — Redator Técnico"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mensagem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mensagem', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mensagem"
+          ],
+          "schema": [
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        400
+      ],
+      "id": "b2fbed91-e5ac-452d-b992-f0263c265fc7",
+      "name": "Call 'Agente 9 — Redator Técnico'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 2 - Analista de Requisitos'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 3 — Arquiteto de Software.'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 4 — Designer de Interface'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 5 — Desenvolvedor de Lógica de Negócio'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 6 - Desenvolvedor de Interface'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 7 — Engenheiro de Testes (QA)'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 8 — Gerente de Projeto'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Agente 9 — Redator Técnico'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cac4c2df-d367-4cb3-a8eb-ddd44b89fe11",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "Ay2Um2sNk5vJ8ydm",
+  "tags": []
+}

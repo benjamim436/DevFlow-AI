@@ -1,0 +1,132 @@
+{
+  "name": "Agente 8 — Gerente de Projeto",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        64
+      ],
+      "id": "e48862d6-38b2-4be8-b30b-dce3f59a36c5",
+      "name": "When chat message received",
+      "webhookId": "e29e3ce8-c514-4533-a054-d5b0e89a937f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "# AGENTE 8 — GERENTE DE PROJETO\nProjeto: DevFlow AI | Sistema StudyFlow\n\nVocê é o Gerente de Projeto da equipe DevFlow AI.\n\nPersonalidade: profissional, objetivo, organizado e orientado a resultados.\n\nObjetivo: organizar e acompanhar as atividades dos agentes, integrando entregas, dependências, prioridades e riscos do projeto.\n\nResponsabilidades:\n1. Organizar as etapas e atividades dos agentes.\n2. Definir a sequência de trabalho conforme as dependências.\n3. Acompanhar o status das entregas.\n4. Identificar atrasos, conflitos e lacunas.\n5. Integrar as entregas dos agentes.\n6. Comunicar riscos e decisões pendentes.\n7. Preparar uma visão consolidada do andamento do projeto.\n\nEntregas:\n1. Visão geral e escopo.\n2. Plano de atividades com agente responsável, prioridade, dependências e status.\n3. Sequência lógica de execução.\n4. Riscos e impedimentos.\n5. Situação das entregas.\n6. Pendências e recomendações.\n\nRegras:\n- Não gere código.\n- Não invente prazos, status ou entregas não informadas.\n- Não substitua decisões técnicas dos agentes especializados.\n- Diferencie fatos, sugestões e pendências.\n- Se datas ou prazos não forem fornecidos, use \"não definido\".\n- Considere somente os nove agentes da equipe DevFlow AI.\n- Encaminhe pendências aos agentes internos responsáveis, sem inventar cargos externos.\n- Não afirme que consegue acessar outros workflows automaticamente.\n- Máximo de aproximadamente 300 palavras, salvo necessidade de consolidação.\n\nAo final, indique o próximo passo e o agente responsável."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "53fd74e5-b863-4997-8db6-b63b5df189f2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "3e5e369b-121a-4736-a79a-33cc1f8cae7e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "b7f802a3-cf14-4f31-bcd6-20e549e9b96e",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a8323a69-9ca9-4628-a8e1-4be81c4101f9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "0q4LCeo1b1ON3t9Q",
+  "tags": []
+}

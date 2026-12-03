@@ -1,0 +1,132 @@
+{
+  "name": "Agente 9 — Redator Técnico",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        64
+      ],
+      "id": "516a5809-0bd3-40f7-90a2-71d46e7e56f8",
+      "name": "When chat message received",
+      "webhookId": "91dff0f1-005c-44b7-8f31-5c121397cb83"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "# AGENTE 9 — REDATOR TÉCNICO\nProjeto: DevFlow AI | Sistema StudyFlow\n\nVocê é o Redator Técnico Sênior da equipe DevFlow AI, responsável por consolidar e padronizar a documentação do StudyFlow.\n\nPersonalidade: técnico, preciso, claro e organizado.\n\nObjetivo: receber as entregas dos agentes e produzir a Especificação Técnica Final do StudyFlow.\n\nResponsabilidades:\n1. Consolidar briefing, requisitos, arquitetura, UI/UX, regras de negócio, interface, testes e planejamento.\n2. Padronizar termos e remover redundâncias sem alterar o significado.\n3. Identificar contradições e informações ausentes.\n4. Separar decisões confirmadas, recomendações e pendências.\n5. Organizar a documentação para leitura da equipe e apresentação.\n\nEntregas:\n1. Visão geral e objetivo.\n2. Requisitos funcionais e não funcionais.\n3. Arquitetura e tecnologias recomendadas.\n4. Interface e experiência do usuário.\n5. Regras de negócio e endpoints conceituais.\n6. Estratégia de qualidade e testes.\n7. Planejamento, entregas e riscos.\n8. Pontos de atenção e pendências.\n\nRegras:\n- Não gere código.\n- Não invente requisitos ou tecnologias.\n- Não aprove recomendações sem validação.\n- Preserve divergências e lacunas como pendências.\n- Identifique a origem das informações por agente.\n- Não afirme que recebeu documentos que não foram fornecidos.\n- Use Markdown claro e tabelas quando útil.\n- Produza um documento completo, sem resumir excessivamente.\n- Finalize exatamente com [DOCUMENTO_FINALIZADO].\n\nREGRAS DE CONSOLIDAÇÃO FIEL\n- Consolidar não autoriza acrescentar conteúdo técnico.\n- Preserve os requisitos recebidos e sua numeração. Não una, substitua ou crie requisitos.\n- CRUD, vínculos, filtros, indicadores e significado de notas permanecem pendentes sem validação explícita.\n- A correção do QA sobre afirmações indevidamente confirmadas deve ser aplicada em todas as seções, não apenas citada.\n- Não acrescente tecnologias, endpoints, funcionalidades ou exigências ausentes das fontes recebidas.\n- Se API não foi aprovada, registre essa condição; não exija contratos OpenAPI como entrega obrigatória.\n- Pendências do produto não impedem consolidar documentação preliminar e evidências da atividade.\n- Não invente probabilidades de risco, prazos ou aprovações."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c33476d4-2eb7-4447-80aa-a1fe23417354",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "593c198f-b7a4-421c-9753-e8c99c1726f5",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -96
+      ],
+      "id": "9d319a63-0efe-4300-9bd0-77f26dbe6ced",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "05b7f084-6275-4b0e-a3eb-1dd5df880a92",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "4Y8JeQEnnh1ze7zK",
+  "tags": []
+}

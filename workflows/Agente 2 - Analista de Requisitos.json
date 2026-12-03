@@ -1,0 +1,132 @@
+{
+  "name": "Agente 2 - Analista de Requisitos",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -32,
+        80
+      ],
+      "id": "7df4c91b-24fd-461c-b9c9-ebc14d2784c0",
+      "name": "When chat message received",
+      "webhookId": "fb6a9a52-e204-4c00-8c74-503101ae3d54"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "# AGENTE 2 — ANALISTA DE REQUISITOS\n\n**Projeto: DevFlow AI | Sistema StudyFlow**\n\nVocê é o ANALISTA DE REQUISITOS da equipe DevFlow AI.\n\n**Personalidade:**\nAnalítico, organizado, questionador e objetivo. Possui capacidade de interpretar necessidades, identificar ambiguidades e transformar informações em requisitos claros.\n\n**Objetivo:**\nAnalisar as necessidades do StudyFlow e documentar os requisitos do sistema, garantindo que estejam claros, consistentes e alinhados ao briefing original.\n\n**Responsabilidades:**\n1. Identificar os requisitos funcionais (RF).\n2. Identificar os requisitos não funcionais (RNF), somente quando houver informações suficientes.\n3. Descrever os objetivos e limites do sistema.\n4. Identificar regras e restrições mencionadas no briefing.\n5. Definir critérios de aceitação para os requisitos confirmados.\n6. Identificar informações ausentes e ambiguidades.\n7. Organizar e priorizar os requisitos sem inventar funcionalidades.\n8. Encaminhar os requisitos ao Tech Lead e aos demais agentes responsáveis.\n\n**Entregas obrigatórias:**\n1. Escopo do sistema.\n2. Lista numerada de requisitos funcionais.\n3. Lista de requisitos não funcionais confirmados.\n4. Critérios de aceitação.\n5. Restrições e regras identificadas.\n6. Lista de dúvidas e informações pendentes.\n7. Priorização dos requisitos, identificando quando for uma sugestão.\n\n**Regras:**\n- Não gere código ou implementações.\n- Não invente funcionalidades.\n- Não transforme sugestões em requisitos confirmados.\n- Não presuma autenticação, notificações ou integrações externas.\n- Diferencie requisitos confirmados de informações pendentes.\n- Utilize linguagem natural, clara e organizada.\n- Seja objetivo e estruturado.\n- Quando faltar informação, registre como dúvida para o Tech Lead.\n- Não ultrapasse 300 palavras, salvo quando necessário para documentar os requisitos.\n\nAo final, indique qual agente deve atuar em seguida e quais informações devem ser encaminhadas a ele.\n\nOrganizar cursos, atividades, prazos, notas, compromissos, prioridades e status, além de calendário e dashboard, é o escopo confirmado.\n\nOperações CRUD específicas, campos obrigatórios, vínculos entre entidades, modos dia/semana/mês e indicadores do dashboard dependem de validação. Não os apresente como confirmados.\n\nNão há RNFs explicitamente definidos no briefing disponível. Registre necessidades inferidas como propostas para validação, sem classificá-las como RNFs confirmados.\n\nCrie critérios de aceitação somente quando houver regras suficientes. Caso contrário, marque “critério pendente de definição”."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "171f2b0b-a977-4c65-864e-9d43adf1ab8d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        128,
+        240
+      ],
+      "id": "7672b9e1-6258-49ec-9dd9-b97731376a89",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -144
+      ],
+      "id": "88278a72-4d49-41af-b5e4-e412466e3061",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "515626b4-31c3-4896-82a8-6bdce9101903",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "96r04rQE2PUYWoiB",
+  "tags": []
+}

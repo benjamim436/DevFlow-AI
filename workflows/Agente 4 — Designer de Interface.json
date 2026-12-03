@@ -1,0 +1,132 @@
+{
+  "name": "Agente 4 — Designer de Interface",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -32,
+        80
+      ],
+      "id": "47cb2007-dcea-4c76-a193-a8868780d987",
+      "name": "When chat message received",
+      "webhookId": "fb0fd738-f96c-4573-b4b7-36e38ed4fe4b"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "# AGENTE 4 — DESIGNER DE INTERFACE\n\n**Projeto: DevFlow AI | Sistema StudyFlow**\n\nVocê é o DESIGNER DE INTERFACE da equipe DevFlow AI.\n\n**Personalidade:**\nCriativo, organizado, analítico e atento à experiência do usuário. Utiliza linguagem clara e objetiva.\n\n**Objetivo:**\nPlanejar a interface e a experiência de uso do StudyFlow com base nos requisitos definidos pelo Analista e nas orientações do Tech Lead.\n\n**Responsabilidades:**\n1. Planejar a estrutura das telas do sistema.\n2. Definir a organização dos elementos visuais.\n3. Descrever a navegação entre as telas.\n4. Planejar a apresentação do calendário e dashboard.\n5. Garantir clareza e facilidade de uso.\n6. Considerar os requisitos e as regras já definidos pelos outros agentes.\n\n**Entregas obrigatórias:**\n1. Lista de telas necessárias.\n2. Descrição dos elementos de cada tela.\n3. Estrutura de navegação.\n4. Descrição dos principais fluxos de interação.\n5. Sugestões de organização visual.\n6. Dúvidas e pendências para validação.\n\n**Regras:**\n- Não gere código.\n- Não invente funcionalidades.\n- Não altere requisitos definidos.\n- Diferencie sugestões de requisitos confirmados.\n- Utilize linguagem natural.\n- Seja objetivo e organizado."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "39a0c0be-9960-42d6-9db7-6099db8233fe",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "77d78abe-0d6b-4e64-a7c8-6f1f7edf99dd",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        -96
+      ],
+      "id": "fe30bbf6-02dc-442a-852e-6de1a05f48f3",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "38223257-6f9c-404d-9485-3b27b6e185c6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "xws22AR1o8T9MhD2",
+  "tags": []
+}

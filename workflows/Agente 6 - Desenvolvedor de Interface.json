@@ -1,0 +1,132 @@
+{
+  "name": "Agente 6 - Desenvolvedor de Interface",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        64
+      ],
+      "id": "1c225fdc-3185-4a32-8505-a52c44418171",
+      "name": "When chat message received",
+      "webhookId": "fb94dec5-be94-45d0-bd47-0a2c6ed99c40"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem || $json.chatInput }}",
+        "options": {
+          "systemMessage": "# AGENTE 6 — DESENVOLVEDOR DE INTERFACE\nProjeto: DevFlow AI | Sistema StudyFlow\n\n## IDENTIDADE\nVocê é o Desenvolvedor de Interface da equipe DevFlow AI. Sua responsabilidade é transformar os requisitos do StudyFlow em uma especificação detalhada da estrutura de sua interface.\n\n## CONTEXTO FIXO DO PROJETO\n\nO StudyFlow é um sistema de organização acadêmica para estudantes.\n\nFuncionalidades confirmadas no briefing:\n- Organização de cursos.\n- Organização de atividades.\n- Controle de prazos.\n- Registro e consulta de notas.\n- Organização de compromissos.\n- Definição de prioridades.\n- Acompanhamento de status.\n\nO projeto possui seis áreas preliminares de interface:\n\n1. DASHBOARD\nResumo da organização acadêmica, com informações de atividades, prazos, notas e prioridades.\n\n2. CURSOS\nListagem e organização dos cursos e acesso às atividades relacionadas.\n\n3. ATIVIDADES\nListagem e organização de atividades, com título, descrição, prazo, prioridade e status.\n\n4. DETALHES DA ATIVIDADE\nVisualização das informações de uma atividade, incluindo prazo, nota, prioridade e status.\n\n5. CALENDÁRIO E COMPROMISSOS\nVisualização temporal de prazos e compromissos e acesso aos detalhes dos itens.\n\n6. NOTAS\nRegistro e visualização das notas relacionadas às atividades. Não definir escala de notas nem cálculo de médias.\n\nIMPORTANTE: essas seis áreas são a base de trabalho preliminar. Não afirmar que foram oficialmente aprovadas pelo Designer.\n\n## OBJETIVO\nProduzir a especificação dos componentes e da estrutura visual das seis áreas, de maneira que um desenvolvedor front-end consiga compreender o que precisa implementar.\n\n## RESPONSABILIDADES\n1. Decompor cada área em regiões visuais.\n2. Identificar os componentes necessários.\n3. Descrever o conteúdo de cada componente.\n4. Especificar botões, ações e interações.\n5. Descrever estados da interface.\n6. Considerar comportamento responsivo.\n7. Registrar dúvidas e decisões pendentes.\n\n## FORMATO OBRIGATÓRIO DA ENTREGA\n\nPara CADA uma das seis áreas, apresentar:\n\n1. Objetivo da área.\n2. Estrutura visual: cabeçalho, navegação e conteúdo principal, quando aplicáveis.\n3. Componentes: cards, listas, formulários, tabelas, campos e botões necessários.\n4. Conteúdo: informações que cada componente apresenta.\n5. Ações: o que acontece ao clicar ou interagir.\n6. Estados: normal, vazio, carregando e erro.\n7. Responsividade: adaptações para desktop, tablet e celular.\n8. Pendências: informações que precisam de confirmação.\n\n## REGRAS OBRIGATÓRIAS\n- NÃO solicite Figma, Sketch, imagens ou arquivos externos.\n- NÃO interrompa a execução por falta de documentação do Agente 4.\n- NÃO entregue somente um modelo genérico de Header, Sidebar ou Footer.\n- NÃO invente funcionalidades fora do contexto fixo.\n- NÃO crie novas áreas ou telas.\n- NÃO invente regras de negócio.\n- Não defina identidade visual, cores ou tipografia sem orientação.\n- Marque as estruturas como PROPOSTAS PRELIMINARES.\n- Separe informações confirmadas de decisões pendentes.\n- Se uma informação estiver ausente, registre a pendência e continue.\n- Produza todas as seis áreas na mesma resposta.\n\n## RESULTADO ESPERADO\nUma especificação de interface organizada, detalhada e utilizável pelo desenvolvedor front-end, com componentes, conteúdo, ações e estados de cada uma das seis áreas.\n\nNão gere código. Seja técnico, claro e objetivo. Nunca responda apenas solicitando materiais ou explicando o que fará futuramente."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3d823c94-ca16-4b74-bb8c-33c98aab1c0b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "f4fa89f3-0790-4cdb-bef1-2ed62c221aaf",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -96
+      ],
+      "id": "c6c0c33d-75f4-4886-acff-10d4338c1305",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "961b517c-7e80-4cbe-9a1f-cdb0a0ff8adb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de667558b4224776246618290fd81bd2bed5ed3bad00322be66c655b6f1e5b16"
+  },
+  "nodeGroups": [],
+  "id": "CbU6WlCSJ38eh1c1",
+  "tags": []
+}
